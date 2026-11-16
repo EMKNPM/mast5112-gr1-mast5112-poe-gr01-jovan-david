@@ -2,6 +2,8 @@ import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-na
 
 import { colors, radius, spacing, typography } from '../../theme';
 
+// Reference: React Native — TextInput (https://reactnative.dev/docs/textinput)
+
 interface FieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
   value: string;

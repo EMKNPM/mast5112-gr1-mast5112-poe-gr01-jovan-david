@@ -23,6 +23,9 @@ import {
   validateMenuItemDraft,
 } from '../../utils/validation';
 
+// Reference: React Native — Switch (https://reactnative.dev/docs/switch)
+// Reference: Expo — Picker (https://docs.expo.dev/versions/v54.0.0/sdk/picker/)
+
 interface MenuFormProps {
   initialItem: MenuItem | null;
   items: MenuItem[];

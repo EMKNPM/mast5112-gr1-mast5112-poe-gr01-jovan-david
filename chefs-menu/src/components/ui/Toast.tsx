@@ -11,6 +11,9 @@ import { Animated, StyleSheet, Text, View } from 'react-native';
 
 import { colors, radius, shadows, spacing, typography } from '../../theme';
 
+// Reference: React — useContext (https://react.dev/reference/react/useContext)
+// Reference: React — useEffect (https://react.dev/reference/react/useEffect)
+
 export type ToastVariant = 'success' | 'error' | 'info';
 
 interface ToastState {

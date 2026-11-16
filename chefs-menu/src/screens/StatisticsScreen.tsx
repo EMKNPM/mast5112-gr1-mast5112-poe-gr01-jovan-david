@@ -15,6 +15,8 @@ import type { MenuItem } from '../types';
 import { formatCompactCurrency, formatCurrency, pluralise } from '../utils/format';
 import { buildInsights, computeMenuStatistics } from '../utils/statistics';
 
+// Reference: React — useMemo (https://react.dev/reference/react/useMemo)
+
 interface StatisticsScreenProps {
   items: MenuItem[];
   onAddDish: () => void;

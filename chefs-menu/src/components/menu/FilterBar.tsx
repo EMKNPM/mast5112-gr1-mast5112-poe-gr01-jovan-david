@@ -16,6 +16,8 @@ import {
 } from '../../types';
 import { countActiveFilters } from '../../utils/searchFilter';
 
+// Reference: Expo — Picker (https://docs.expo.dev/versions/v54.0.0/sdk/picker/)
+
 type CourseOption = Course | 'All';
 
 const COURSE_OPTIONS: CourseOption[] = ['All', ...COURSES];

@@ -1,5 +1,7 @@
 /**
  * Shared domain types for the Chef's Menu application.
+ * Reference: TypeScript — Everyday Types
+ * (https://www.typescriptlang.org/docs/handbook/2/everyday-types.html)
  */
 
 /** The three courses the restaurant serves. */

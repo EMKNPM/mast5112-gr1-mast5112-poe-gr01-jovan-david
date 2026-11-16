@@ -7,6 +7,9 @@ import {
 } from '../storage/menuStorage';
 import type { MenuItem, MenuItemInput } from '../types';
 
+// Reference: React — useEffect (https://react.dev/reference/react/useEffect)
+// Reference: React — useMemo (https://react.dev/reference/react/useMemo)
+
 function createId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }

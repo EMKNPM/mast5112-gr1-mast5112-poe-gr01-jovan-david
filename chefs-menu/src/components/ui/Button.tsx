@@ -10,6 +10,9 @@ import {
 
 import { colors, radius, spacing, typography } from '../../theme';
 
+// Reference: React Native — StyleSheet (https://reactnative.dev/docs/stylesheet)
+// Reference: React Native — Accessibility (https://reactnative.dev/docs/accessibility)
+
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 
 interface ButtonProps {

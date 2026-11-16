@@ -5,6 +5,9 @@ import { ScreenHeader } from '../components/ui/ScreenHeader';
 import { spacing } from '../theme';
 import type { MenuItem, MenuItemInput } from '../types';
 
+// Reference: React Native — KeyboardAvoidingView
+// (https://reactnative.dev/docs/keyboardavoidingview)
+
 interface ItemFormScreenProps {
   editingItem: MenuItem | null;
   items: MenuItem[];

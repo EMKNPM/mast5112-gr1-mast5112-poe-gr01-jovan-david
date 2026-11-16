@@ -20,6 +20,9 @@ import {
 } from '../utils/searchFilter';
 import { pluralise } from '../utils/format';
 
+// Reference: React Native — SectionList (https://reactnative.dev/docs/sectionlist)
+// Reference: React — useMemo (https://react.dev/reference/react/useMemo)
+
 interface MenuScreenProps {
   items: MenuItem[];
   loading: boolean;

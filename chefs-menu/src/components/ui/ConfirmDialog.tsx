@@ -3,6 +3,8 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button } from './Button';
 import { colors, radius, shadows, spacing, typography } from '../../theme';
 
+// Reference: React Native — Modal (https://reactnative.dev/docs/modal)
+
 interface ConfirmDialogProps {
   visible: boolean;
   title: string;

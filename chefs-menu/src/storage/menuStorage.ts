@@ -3,6 +3,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SEED_MENU_ITEMS } from '../data/seedMenu';
 import { COURSES, type Course, type MenuItem } from '../types';
 
+// Reference: Expo — AsyncStorage (https://docs.expo.dev/versions/v54.0.0/sdk/async-storage/)
+
 const STORAGE_KEY = 'chefs-menu:items:v1';
 
 const validCourses = new Set<string>(COURSES);
