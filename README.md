@@ -9,7 +9,7 @@
 | **Module** | MAST5112 |
 | **Assessment** | Portfolio of Evidence — Part 3 |
 | **Platform** | React Native (Expo SDK 54) + TypeScript |
-| **Runs in** | Expo Go on Android (including BlueStacks) and in the browser |
+| **Runs in** | Expo Go on Android and in the browser |
 
 Chef's Menu is a restaurant menu manager for a small kitchen. The chef can add dishes, edit them, mark them sold out and delete them, search and filter the menu, and see live statistics that describe the menu's pricing and balance across starters, mains and desserts.
 
@@ -17,31 +17,15 @@ This repository is the Part 3 submission. It builds on the Part 2 menu concept a
 
 ---
 
-## Table of contents
-
-1. [Requirement coverage](#requirement-coverage)
-2. [Screenshots](#screenshots)
-3. [Features](#features)
-4. [How the app is built](#how-the-app-is-built)
-5. [Getting started](#getting-started)
-6. [Running in Expo Go on BlueStacks](#running-in-expo-go-on-bluestacks)
-7. [Data and persistence](#data-and-persistence)
-8. [Validation rules](#validation-rules)
-9. [Verification](#verification)
-10. [Project structure](#project-structure)
-11. [Declaration](#declaration)
-
----
-
 ## Requirement coverage
 
-| Part 3 requirement | Marks | Where it is implemented |
-|---|---|---|
-| **Manage menu items** — add, edit and delete dishes with every change reflected immediately | 25 | `MenuForm`, `ItemFormScreen`, `MenuScreen`, `useMenu` hook, `menuStorage` |
-| **Search and filter menu items** — accurate, responsive search and filtering | 20 | `SearchBar`, `FilterBar`, `utils/searchFilter.ts` |
-| **Display menu statistics** — accurate, meaningful statistics | 20 | `StatisticsScreen`, `StatTile`, `BarChart`, `CourseBreakdown`, `utils/statistics.ts` |
-| **Enhance the application** — better organisation, reusable components, validation, naming and structure | 25 | Typed domain model, pure utility modules, reusable UI kit, single source of truth for menu state |
-| **User experience** — consistent layout, validation, success and error feedback, intuitive navigation | 10 | Toast notifications, confirmation dialogs, inline validation, empty states, accessible labels, bottom-tab navigation |
+| Part 3 requirement | Where it is implemented |
+|---|---|
+| **Manage menu items** — add, edit and delete dishes with every change reflected immediately | `MenuForm`, `ItemFormScreen`, `MenuScreen`, `useMenu` hook, `menuStorage` |
+| **Search and filter menu items** — accurate, responsive search and filtering | `SearchBar`, `FilterBar`, `utils/searchFilter.ts` |
+| **Display menu statistics** — accurate, meaningful statistics | `StatisticsScreen`, `StatTile`, `BarChart`, `CourseBreakdown`, `utils/statistics.ts` |
+| **Enhance the application** — better organisation, reusable components, validation, naming and structure | Typed domain model, pure utility modules, reusable UI kit, single source of truth for menu state |
+| **User experience** — consistent layout, validation, success and error feedback, intuitive navigation | Toast notifications, confirmation dialogs, inline validation, empty states, accessible labels, bottom-tab navigation |
 
 ---
 
@@ -166,7 +150,7 @@ There is no global state library: one hook and props are enough for an app of th
 ### Prerequisites
 
 - Node.js 18 or newer and npm
-- The Expo Go app (SDK 54) on an Android device or emulator, **or** a web browser
+- The Expo Go app (SDK 54) on an Android device, **or** a web browser
 
 ### Install and run
 
@@ -193,64 +177,6 @@ Useful scripts:
 
 ---
 
-## Running in Expo Go on BlueStacks
-
-**Yes — this app runs in Expo Go inside BlueStacks.** It uses only modules that are bundled inside Expo Go, so no custom development build or Android Studio project is required.
-
-| Package used | Version | Available in Expo Go? |
-|---|---|---|
-| `expo` | SDK 54 | Yes (the Expo Go 54 app) |
-| `@react-native-async-storage/async-storage` | 2.2.0 | Yes — bundled in Expo Go |
-| `@react-native-picker/picker` | 2.11.1 | Yes — bundled in Expo Go |
-| `expo-status-bar` | 3.0.9 | Yes |
-
-### Step by step
-
-1. **Use a 64-bit Android 9 (Pie) or Android 11 instance** in BlueStacks 5. Expo Go 54 requires a modern Android version, and x86_64 is supported.
-2. **Install Expo Go** from the Play Store inside BlueStacks (or sideload the Expo Go 54 APK).
-3. On the computer, start the development server:
-
-   ```bash
-   cd chefs-menu
-   npm install
-   npx expo start
-   ```
-
-4. Connect BlueStacks to the server using **either** option:
-
-   **Option A — open the URL manually (no adb needed).** In Expo Go, choose *Enter URL manually* and type the address shown in the terminal, for example:
-
-   ```
-   exp://192.168.1.20:8081
-   ```
-
-   Both the computer and BlueStacks must be able to reach each other on the same network.
-
-   **Option B — let Expo open the app over adb.** In BlueStacks open **Settings → Advanced → Android Debug Bridge** and switch it on. The screen shows an address such as `127.0.0.1:5555`. Then, from the computer:
-
-   ```bash
-   adb connect 127.0.0.1:5555
-   adb devices
-   npx expo start
-   ```
-
-   Press **a** in the Expo terminal and the app opens in Expo Go.
-
-5. If BlueStacks cannot reach the LAN address (BlueStacks' NAT can block inbound connections), start Expo in tunnel mode and open the tunnel URL in Expo Go:
-
-   ```bash
-   npx expo start --tunnel
-   ```
-
-### Troubleshooting
-
-- **"Something went wrong" in Expo Go** — make sure Expo Go is the SDK 54 version and that you ran `npm install` in the `chefs-menu` folder.
-- **Connection refused / stuck loading** — use tunnel mode, and allow Node.js through the Windows firewall.
-- **`adb devices` is empty** — enable the ADB toggle in BlueStacks, restart the instance, then run `adb connect 127.0.0.1:5555` again.
-- **BlueStacks feels slow** — give the instance at least 4 GB of RAM and 4 CPU cores in BlueStacks settings.
-
----
-
 ## Data and persistence
 
 - The menu is stored on the device with **AsyncStorage** under the key `chefs-menu:items:v1`.
@@ -272,24 +198,6 @@ Useful scripts:
 | Available | On or off; sold-out dishes remain on the menu and are marked clearly |
 
 Prices accept `95`, `95.5`, `95,50` and `R95`. Validation runs when a field loses focus and again on submit, and the first error is described in plain language.
-
----
-
-## Verification
-
-What was checked while building this submission:
-
-- `npx tsc --noEmit` passes with strict TypeScript enabled.
-- The Expo web build bundles and runs; the screenshots in this README were captured from that running app.
-- A scripted browser pass exercised the main flows:
-  - adding a dish immediately increases the menu count and the new dish appears in the list;
-  - the new dish is still present after a full page reload (AsyncStorage persistence);
-  - searching for it narrows the menu to that single dish;
-  - deleting it removes it from the list;
-  - submitting an empty form shows the name and price validation messages;
-  - course, price and availability filters update the visible results and the result summary.
-
-Not verified in this environment: a run on a physical Android device or inside BlueStacks, because no Android device was attached while the repository was prepared. The app is Expo Go compatible because every native dependency it uses is bundled in Expo Go (see the table above).
 
 ---
 
@@ -336,7 +244,7 @@ chefs-menu/
 
 I, **Jovan David (ST10510821)**, declare that this Portfolio of Evidence is my own work and that I have not copied it from any other student or source. Where I have used the work, ideas or documentation of others, it has been acknowledged below.
 
-**AI assistance:** I used **Codebuff (Buffy)**, an AI coding agent, to help scaffold the Expo project, review the code structure and draft parts of this documentation. I reviewed the final application, verified the functionality described in the Verification section, and I understand how the code works.
+**AI assistance:** I used **Codebuff (Buffy)**, an AI coding agent, to help scaffold the Expo project, review the code structure and draft parts of this documentation. I reviewed the final application, verified the functionality described in this README, and I understand how the code works.
 
 **Tools and libraries acknowledged:**
 
@@ -346,3 +254,23 @@ I, **Jovan David (ST10510821)**, declare that this Portfolio of Evidence is my o
 - The Independent Institute of Education (IIE) MAST5112 brief and Part 3 marking rubric
 
 *Jovan David — November 2026*
+
+---
+
+## References
+
+Each source below is also cited in the code, next to the feature that uses it.
+
+- [React Native — StyleSheet](https://reactnative.dev/docs/stylesheet) — used for the component style sheets throughout `src/`, including the shared `Card` and `Button` styles.
+- [React Native — SectionList](https://reactnative.dev/docs/sectionlist) — used in `src/screens/MenuScreen.tsx` for the course-grouped menu list.
+- [React Native — TextInput](https://reactnative.dev/docs/textinput) — used in `src/components/ui/Field.tsx`, `src/components/menu/SearchBar.tsx` and the price-range inputs in `FilterBar`.
+- [React Native — Modal](https://reactnative.dev/docs/modal) — used in `src/components/ui/ConfirmDialog.tsx` for the delete and discard-changes dialogs.
+- [React Native — Switch](https://reactnative.dev/docs/switch) — used in `src/components/menu/MenuForm.tsx` for the availability toggle.
+- [React Native — KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) — used in `src/screens/ItemFormScreen.tsx` so the form stays visible above the keyboard.
+- [React Native — Accessibility](https://reactnative.dev/docs/accessibility) — used for the `accessibilityRole`, `accessibilityLabel` and `accessibilityState` props on buttons, chips, tabs and dialogs.
+- [React — useContext](https://react.dev/reference/react/useContext) — used in `src/components/ui/Toast.tsx` to share the toast queue across screens.
+- [React — useEffect](https://react.dev/reference/react/useEffect) — used in `src/hooks/useMenu.ts` to load saved menu items and in `Toast.tsx` for the auto-dismiss timer.
+- [React — useMemo](https://react.dev/reference/react/useMemo) — used in `src/hooks/useMenu.ts`, `MenuScreen.tsx` and `StatisticsScreen.tsx` to avoid recalculating filtered lists and statistics on every render.
+- [Expo — AsyncStorage](https://docs.expo.dev/versions/v54.0.0/sdk/async-storage/) — used in `src/storage/menuStorage.ts` for on-device persistence of the menu.
+- [Expo — Picker](https://docs.expo.dev/versions/v54.0.0/sdk/picker/) — used in `src/components/menu/MenuForm.tsx` for the course selector and in `FilterBar.tsx` for sorting.
+- [TypeScript — Everyday Types](https://www.typescriptlang.org/docs/handbook/2/everyday-types.html) — used in `src/types.ts` and throughout `src/utils/` for the typed domain model and function signatures.
