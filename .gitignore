@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# logs
+*.log
+npm-debug.*
+
+# local tooling output
+.pdftmp/
+
+# editors and OS files
+.DS_Store
+.vscode/
+.idea/
+.tools/

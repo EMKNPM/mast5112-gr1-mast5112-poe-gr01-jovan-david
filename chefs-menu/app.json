@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Chef's Menu",
+    "slug": "chefs-menu",
+    "scheme": "chefsmenu",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mast5112.chefsmenu"
+    },
+    "android": {
+      "package": "com.mast5112.chefsmenu",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png"
+    },
+    "updates": {
+      "enabled": false
+    }
+  }
+}
